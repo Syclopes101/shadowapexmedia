@@ -480,6 +480,32 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
 }
 .work-note b{color:var(--gold-lt)}
 
+/* social showcase */
+.social-section{background:radial-gradient(ellipse at 50% 50%,rgba(150,46,235,.1),transparent 65%);border-block:1px solid var(--line)}
+.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.social-card{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:290px;
+  padding:clamp(24px,3vw,38px);overflow:hidden;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(135deg,rgba(10,12,20,.86),rgba(10,12,20,.96)),url("assets/hero-bg.jpg") center/cover;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.social-card::after{content:"";position:absolute;width:240px;height:240px;right:-75px;top:-100px;border-radius:50%;background:var(--social-accent);filter:blur(85px);opacity:.25;pointer-events:none}
+.social-card:hover,.social-card:focus-visible{transform:translateY(-4px);border-color:var(--social-accent);box-shadow:0 16px 45px -24px var(--social-accent)}
+.social-card:focus-visible{outline:2px solid var(--social-accent);outline-offset:4px}
+.social-tiktok{--social-accent:var(--cyan)}
+.social-instagram{--social-accent:var(--gold)}
+.social-top,.social-bottom{position:relative;z-index:1}
+.social-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.social-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;color:var(--social-accent);background:rgba(255,255,255,.04)}
+.social-icon svg{width:24px;height:24px;fill:currentColor}
+.social-arrow{font-size:24px;color:var(--social-accent);transition:transform .3s}
+.social-card:hover .social-arrow,.social-card:focus-visible .social-arrow{transform:translate(4px,-4px)}
+.social-label{display:block;color:var(--social-accent);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.social-card h3{font-size:clamp(27px,3.5vw,38px);margin-bottom:8px}
+.social-card p{color:var(--muted);font-size:14px;max-width:38ch}
+.social-handle{display:inline-block;margin-top:18px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--white)}
+@media (max-width:620px){.social-grid{grid-template-columns:1fr}.social-card{min-height:250px}}
+
 /* faq */
 .faq{max-width:860px;margin:0 auto;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
@@ -930,6 +956,43 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
   </div>
 </section>
 
+<!-- ============ SOCIAL SHOWCASE ============ -->
+<section class="section social-section" id="social" aria-labelledby="social-heading">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Beyond the website</span>
+      <h2 id="social-heading">Follow the <span class="gold">creative signal.</span></h2>
+      <p class="lead">Come find Shadow Apex Media on TikTok and Instagram. Follow along and connect with us where you scroll.</p>
+    </div>
+    <div class="social-grid">
+      <a class="social-card social-tiktok reveal" href="https://www.tiktok.com/@shadowapexmedia" target="_blank" rel="noopener noreferrer" aria-label="Visit Shadow Apex Media on TikTok (opens in a new tab)">
+        <div class="social-top">
+          <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.7 2c.2 2 1.3 3.4 3.3 3.5v3a7.4 7.4 0 0 1-3.2-.8v6.4c0 4.1-2.7 6.2-5.9 6.2-3 0-5.2-2.1-5.2-5.1 0-3.2 2.5-5.4 6.1-5.1v3.1c-1.8-.3-3 .6-3 2 0 1.2.9 2 2.1 2 1.5 0 2.6-.9 2.6-3.2V2h3.2z"/></svg></span>
+          <span class="social-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="social-bottom">
+          <span class="social-label">Find us on</span>
+          <h3>TikTok</h3>
+          <p>Get to know the brand in your feed.</p>
+          <span class="social-handle">@shadowapexmedia ↗</span>
+        </div>
+      </a>
+      <a class="social-card social-instagram reveal" href="https://www.instagram.com/shadowapexmedia_/" target="_blank" rel="noopener noreferrer" aria-label="Visit Shadow Apex Media on Instagram (opens in a new tab)">
+        <div class="social-top">
+          <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></span>
+          <span class="social-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="social-bottom">
+          <span class="social-label">Find us on</span>
+          <h3>Instagram</h3>
+          <p>Stay connected with our creative world.</p>
+          <span class="social-handle">@shadowapexmedia_ ↗</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="section" id="faq">
   <div class="wrap">
@@ -1020,6 +1083,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
       <div class="foot-links">
         <a href="#services">Services</a>
         <a href="#work">Work</a>
+        <a href="#social">Social</a>
         <a href="#speed">24 Hours</a>
         <a href="#why">Why Us</a>
         <a href="#faq">FAQ</a>
