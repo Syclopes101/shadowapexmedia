@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found — Shadow Apex Media</title>
+<meta name="description" content="That page doesn't exist. Head back to Shadow Apex Media — websites, ads, logos and apps for South African businesses, live in 24 hours.">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="assets/logo-mark-96.png" sizes="96x96">
+<link rel="icon" href="assets/logo-mark-320.png" sizes="320x320">
+<style>
+  :root{
+    --ink:#0E0A14; --ink2:#151021; --pink:#FF2BD6; --cyan:#3AE6FF;
+    --violet:#962EEB; --white:#F6F4FA; --muted:#A8A0B8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:var(--ink); color:var(--white);
+    font-family:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    padding:32px; text-align:left; overflow:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1;
+    background:
+      radial-gradient(900px 600px at 85% 90%, rgba(150,46,235,.28), transparent 60%),
+      radial-gradient(700px 500px at 10% 5%, rgba(255,43,214,.20), transparent 60%);
+  }
+  .wrap{max-width:620px; width:100%}
+  .bar{height:5px; width:120px; background:linear-gradient(90deg,var(--pink),var(--cyan)); border-radius:3px; margin-bottom:34px}
+  .code{
+    font-size:clamp(90px,20vw,150px); font-weight:900; line-height:.86;
+    letter-spacing:-.04em;
+    background:linear-gradient(120deg,var(--pink),var(--violet) 55%,var(--cyan));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  h1{font-size:clamp(24px,4.4vw,34px); font-weight:800; margin:18px 0 12px; letter-spacing:-.02em}
+  p{color:var(--muted); font-size:16px; line-height:1.6; margin-bottom:30px; max-width:46ch}
+  .acts{display:flex; flex-wrap:wrap; gap:12px}
+  a.btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:15px 26px; border-radius:999px; font-weight:700; font-size:14px;
+    text-decoration:none; letter-spacing:.02em; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  a.primary{background:var(--pink); color:#0E0A14}
+  a.primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(255,43,214,.4)}
+  a.ghost{border:1px solid rgba(255,255,255,.22); color:var(--white)}
+  a.ghost:hover{border-color:var(--cyan); color:var(--cyan)}
+  footer{margin-top:44px; padding-top:22px; border-top:1px solid rgba(255,255,255,.1);
+         font-size:13px; color:var(--muted); display:flex; gap:18px; flex-wrap:wrap}
+  footer a{color:var(--muted); text-decoration:none}
+  footer a:hover{color:var(--cyan)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar"></div>
+    <div class="code">404</div>
+    <h1>This page took the day off.</h1>
+    <p>The link is broken or the page has moved. Nothing's wrong with your side —
+       but since you're here, we build websites for South African businesses in
+       under 24 hours.</p>
+    <div class="acts">
+      <a class="btn primary" href="./">← Back to the site</a>
+      <a class="btn ghost" href="https://wa.me/27674032904?text=Hi%20Mubeen%2C%20I%27d%20like%20a%20quote">WhatsApp us</a>
+    </div>
+    <footer>
+      <a href="./">shadowapexmedia.co.za</a>
+      <a href="https://wa.me/27674032904">067 403 2904</a>
+      <a href="mailto:shadowapexmedia101@gmail.com">shadowapexmedia101@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>
