@@ -485,6 +485,29 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
 }
 .work-note b{color:var(--gold-lt)}
 
+/* Connected social experience */
+.signal-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,54px);align-items:center;margin-bottom:20px;padding:clamp(24px,4vw,44px);border:1px solid rgba(58,230,255,.24);border-radius:22px;background:linear-gradient(135deg,rgba(58,230,255,.08),rgba(150,46,235,.08) 55%,rgba(255,43,214,.07)),#0b0e15}
+.signal-label{display:block;color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:13px}
+.signal-lab h3{font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.04em;max-width:15ch}
+.signal-lab p{color:var(--muted);font-size:14px;line-height:1.7;margin-top:14px;max-width:52ch}
+.signal-picker{min-width:0;margin:0;padding:0;border:0}
+.signal-picker[hidden],.signal-share-native[hidden]{display:none}
+.signal-picker legend{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c6d0da;margin-bottom:12px}
+.signal-options{display:flex;flex-wrap:wrap;gap:8px}
+.signal-option{position:relative;cursor:pointer}
+.signal-option input{position:absolute;opacity:0;width:1px;height:1px}
+.signal-option span{display:block;padding:10px 14px;border:1px solid rgba(255,255,255,.18);border-radius:99px;font-size:12px;font-weight:700;color:#dce3eb;transition:background .2s,border-color .2s,color .2s}
+.signal-option input:checked+span{background:rgba(58,230,255,.12);border-color:var(--cyan);color:#b2f4ff}
+.signal-option input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:3px}
+.signal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.signal-actions .btn{padding:14px 20px;white-space:normal;text-align:center}
+.signal-feedback{min-height:1.7em;font-size:12px!important;margin-top:12px!important;color:#c6d0da!important}
+.signal-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.signal-share span{font-size:12px;color:#c6d0da;margin-right:4px}
+.signal-share a,.signal-share button{font-size:11px;font-weight:800;color:var(--white);padding:10px 14px;border:1px solid rgba(255,255,255,.25);border-radius:99px}
+.signal-share a:hover,.signal-share button:hover{border-color:var(--cyan);color:var(--cyan)}
+@media(max-width:720px){.signal-lab{grid-template-columns:minmax(0,1fr)}.signal-actions .btn{width:100%}}
+
 /* social showcase */
 .social-section{background:radial-gradient(ellipse at 50% 50%,rgba(150,46,235,.1),transparent 65%);border-block:1px solid var(--line)}
 .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -1073,7 +1096,35 @@ body.menu-open .drawer{visibility:visible}
     <div class="section-head">
       <span class="eyebrow">Beyond the website</span>
       <h2 id="social-heading">Follow the <span class="gold">creative signal.</span></h2>
-      <p class="lead">Come find Shadow Apex Media on TikTok and Instagram. Follow along and connect with us where you scroll.</p>
+      <p class="lead">Discover us on your feed, start a conversation on WhatsApp, and share the idea with someone who needs it.</p>
+    </div>
+    <div class="signal-lab">
+      <div>
+        <span class="signal-label">Your idea → our conversation</span>
+        <h3>Got a vision? Let's get it moving.</h3>
+        <p>Pick what you're building, then start a WhatsApp chat with Mubeen. Follow us on TikTok and Instagram, and share the website with your network.</p>
+      </div>
+      <div>
+        <fieldset class="signal-picker" id="signal-picker" hidden>
+          <legend>What are you working on?</legend>
+          <div class="signal-options">
+            <label class="signal-option"><input type="radio" name="signal-goal" value="website" checked><span>A website</span></label>
+            <label class="signal-option"><input type="radio" name="signal-goal" value="ads"><span>Video &amp; ads</span></label>
+            <label class="signal-option"><input type="radio" name="signal-goal" value="branding"><span>Brand &amp; logo</span></label>
+            <label class="signal-option"><input type="radio" name="signal-goal" value="app"><span>An app</span></label>
+          </div>
+        </fieldset>
+        <div class="signal-actions">
+          <a class="btn btn-solid" id="signal-chat" href="https://wa.me/27674032904?text=Hi%20Mubeen%2C%20I%27d%20like%20to%20chat%20about%20a%20project%20with%20Shadow%20Apex%20Media" target="_blank" rel="noopener noreferrer">Start a WhatsApp chat ↗</a>
+          <a class="btn btn-ghost" href="#contact">See all contacts</a>
+        </div>
+        <p class="signal-feedback" id="signal-feedback" aria-live="polite">Your message opens in WhatsApp for you to review and send.</p>
+        <div class="signal-share">
+          <span>Know someone with a big idea?</span>
+          <a id="signal-whatsapp-share" href="https://wa.me/?text=Check%20out%20Shadow%20Apex%20Media%3A%20https%3A%2F%2Fsyclopes101.github.io%2Fshadowapexmedia%2F" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a>
+          <button class="signal-share-native" id="signal-share-native" type="button" hidden>More ways to share ↗</button>
+        </div>
+      </div>
     </div>
     <div class="social-grid">
       <a class="social-card social-tiktok" href="https://www.tiktok.com/@shadowapexmedia" target="_blank" rel="noopener noreferrer" aria-label="Visit Shadow Apex Media on TikTok (opens in a new tab)">
@@ -1250,6 +1301,43 @@ body.menu-open .drawer{visibility:visible}
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  /* Connect a visitor's idea to WhatsApp and sharing. Nothing is sent until they choose to send it. */
+  var signalPicker = document.getElementById("signal-picker");
+  var signalChat = document.getElementById("signal-chat");
+  var signalFeedback = document.getElementById("signal-feedback");
+  var signalGoals = {
+    website: { label: "a website", message: "Hi Mubeen, I'd like to chat about a website for my business." },
+    ads: { label: "video and ads", message: "Hi Mubeen, I'd like to chat about video and ads for my business." },
+    branding: { label: "a brand and logo", message: "Hi Mubeen, I'd like to chat about branding and a logo for my business." },
+    app: { label: "an app", message: "Hi Mubeen, I'd like to chat about an app for my business." }
+  };
+  function updateSignal() {
+    var selected = signalPicker.querySelector('input[name="signal-goal"]:checked');
+    var goal = selected && signalGoals[selected.value];
+    if (!goal) return;
+    signalChat.href = "https://wa.me/27674032904?text=" + encodeURIComponent(goal.message);
+    signalChat.textContent = "Chat about " + goal.label + " ↗";
+    signalFeedback.textContent = "Your message opens in WhatsApp for you to review and send.";
+  }
+  if (signalPicker && signalChat && signalFeedback) {
+    signalPicker.hidden = false;
+    signalPicker.addEventListener("change", updateSignal);
+    updateSignal();
+  }
+  var signalShare = document.getElementById("signal-whatsapp-share");
+  var signalNativeShare = document.getElementById("signal-share-native");
+  var siteUrl = new URL(".", window.location.href).href;
+  var shareText = "Check out Shadow Apex Media: ";
+  if (signalShare) signalShare.href = "https://wa.me/?text=" + encodeURIComponent(shareText + siteUrl);
+  if (signalNativeShare && navigator.share) {
+    signalNativeShare.hidden = false;
+    signalNativeShare.addEventListener("click", function () {
+      navigator.share({ title: "Shadow Apex Media", text: "Check out Shadow Apex Media", url: siteUrl }).catch(function (error) {
+        if (error.name !== "AbortError" && signalFeedback) signalFeedback.textContent = "Sharing isn't available here. You can use Share on WhatsApp instead.";
+      });
+    });
+  }
 
   /* mobile menu */
   var burger = document.getElementById("burger");
