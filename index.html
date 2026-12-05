@@ -529,6 +529,78 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg);color:var(--cyan)}
 .faq p{padding:0 44px 24px 0;color:var(--muted);font-size:14px;line-height:1.7;margin-top:-4px}
 
+/* ============ DESIGN REFINEMENT ============ */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--muted:#adb6c2;--muted-2:#909aa8}
+.skip-link{position:fixed;z-index:2000;top:8px;left:8px;padding:10px 16px;background:var(--cyan);color:var(--ink);font-weight:800;transform:translateY(-160%)}
+.skip-link:focus{transform:translateY(0)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.drawer{visibility:hidden;overflow-y:auto;overscroll-behavior:contain}
+body.menu-open .drawer{visibility:visible}
+.hero{min-height:100svh;padding:126px 0 50px}
+.hero-bg{opacity:.22;filter:saturate(.75)}
+.hero-bg::after{background:linear-gradient(90deg,rgba(5,7,10,.95),rgba(5,7,10,.76)),linear-gradient(0deg,var(--ink),transparent)}
+.hero-grid{opacity:.18}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero-copy{min-width:0}
+.hero-top{justify-content:flex-start;margin-bottom:25px}
+.hero h1{text-align:left;font-size:clamp(48px,6.4vw,88px);line-height:.98;letter-spacing:-.055em}
+.hero h1 em{background:none;color:var(--gold-lt);-webkit-text-fill-color:currentColor}
+.hero-sub{text-align:left;margin:24px 0 0;max-width:51ch;line-height:1.7}
+.hero-actions{justify-content:flex-start;margin-top:30px}
+.hero-social{justify-content:flex-start;margin-top:23px}
+.hero-art{position:relative;min-height:430px;aspect-ratio:4/4.7;border:1px solid rgba(255,255,255,.2);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(5,7,10,.25) 15%,rgba(5,7,10,.04) 42%,rgba(5,7,10,.94) 100%),url("assets/hero-bg.jpg") center 48%/cover;box-shadow:0 32px 90px rgba(0,0,0,.35)}
+.hero-art::after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.12);border-radius:14px;pointer-events:none}
+.hero-art-top{position:absolute;top:26px;left:26px;right:26px;display:flex;justify-content:space-between;gap:10px;font-size:9px;letter-spacing:.18em;font-weight:800;color:#fff}
+.hero-art-bottom{position:absolute;bottom:30px;left:28px;right:28px}
+.hero-art-bottom>span{display:block;color:var(--cyan);font-size:10px;letter-spacing:.2em;font-weight:800;margin-bottom:12px}
+.hero-art-bottom strong{display:block;font-size:clamp(30px,3.8vw,50px);line-height:.98;letter-spacing:-.04em}
+.hero-art-bottom strong span{color:var(--gold-lt)}
+.hero-stats{max-width:none;margin:48px 0 0;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.18);border-radius:0;gap:0}
+.stat{background:transparent;backdrop-filter:none;text-align:left;padding:22px 20px 0 0}
+.stat b{background:none;color:var(--white);font-size:clamp(21px,2.5vw,30px)}
+.stat span{color:#b4bdc9;letter-spacing:.13em;line-height:1.5}
+.section{padding:clamp(76px,9vw,125px) 0}
+.section-head h2{max-width:20ch;line-height:1.05;letter-spacing:-.035em}
+.section-head .lead{line-height:1.7}
+.services{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.card{border:0;border-radius:0;background:#0c1017;padding:32px;min-width:0;transition:background 200ms var(--ease-out)}
+.card:hover{transform:none;background:#111722}
+.card::before{display:none}
+.card-num{color:#8491a2}
+.card-ico{background:transparent;border-color:rgba(255,122,230,.3)}
+.work-shot{background:linear-gradient(145deg,#111824,#090c11)}
+.work-shot img{object-fit:contain;object-position:center;padding:15%}
+.work-card{transition:transform 220ms var(--ease-out),border-color 220ms,box-shadow 220ms}
+.work-card:hover{transform:translateY(-3px)}
+.btn,.mini,.nav-cta{transition:transform 180ms var(--ease-out),background 180ms,color 180ms,border-color 180ms,box-shadow 180ms}
+.btn:active,.mini:active,.nav-cta:active{transform:scale(.98)}
+.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+@media(max-width:940px){
+  .hero-layout{grid-template-columns:minmax(0,1fr) minmax(240px,.7fr);gap:30px}
+  .hero h1{font-size:clamp(45px,7vw,70px)}
+  .hero-art{min-height:360px}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .wrap{padding-inline:20px}
+  .hero{padding:112px 0 38px;min-height:0}
+  .hero-layout{grid-template-columns:minmax(0,1fr);gap:30px}
+  .hero h1{font-size:clamp(42px,10.5vw,60px)}
+  .hero-actions .btn{flex:1 1 100%}
+  .hero-art{min-height:0;aspect-ratio:1.45}
+  .hero-art-bottom strong{font-size:32px}
+  .hero-stats{margin-top:28px}
+  .stat{padding:16px 8px 0 0}
+  .stat b{font-size:22px}
+  .stat span{font-size:9px;letter-spacing:.08em}
+  .services{grid-template-columns:minmax(0,1fr)}
+  .card{padding:27px 24px}
+  .work-grid,.why-grid,.people{grid-template-columns:minmax(0,1fr)}
+  .drawer{justify-content:flex-start;padding:88px 24px 24px}
+  .drawer a{font-size:clamp(22px,6vw,30px);padding:7px 0}
+  .drawer .dz-small{margin-top:14px;line-height:1.8}
+}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width:940px){
   .nav-links,.nav .nav-cta{display:none}
@@ -712,6 +784,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
 </head>
 <script>document.documentElement.classList.add('js');</script>
 <body>
+<a class="skip-link" href="#services">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 
 <!-- ============ NAV ============ -->
@@ -756,6 +829,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
   <div class="dz-small">
     Mubeen · +27 67 403 2904<br>
     Ayub · 082 093 0753<br>
+    Isa · 072 760 9439<br>
     Johannesburg, South Africa
   </div>
 </div>
@@ -765,6 +839,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap hero-inner">
+    <div class="hero-layout">
+    <div class="hero-copy">
     <div class="hero-top">
       <span class="badge"><span class="dot"></span> Taking on new clients · Joburg</span>
     </div>
@@ -773,8 +849,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
       <span class="ln"><em>that sell.</em></span>
     </h1>
     <p class="hero-sub">
-      Websites, Google landing pages, video ads, apps, logos and marketing — built by two people
-      who actually answer the phone. Your site can be <b>live by tomorrow.</b>
+      Websites, ads, apps and identities for South African businesses. Made with purpose by a team that answers the phone. <b>Your site can be live by tomorrow.</b>
     </p>
     <div class="hero-actions">
       <a class="btn btn-solid" href="https://wa.me/27674032904?text=Hi%20Mubeen%2C%20I%27d%20like%20a%20quote%20from%20Shadow%20Apex%20Media" target="_blank" rel="noopener noreferrer">
@@ -786,6 +861,12 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
       <span>Follow us</span>
       <a href="https://www.instagram.com/shadowapexmedia_/" target="_blank" rel="noopener noreferrer" aria-label="Follow Shadow Apex Media on Instagram (opens in a new tab)">Instagram ↗</a>
       <a href="https://www.tiktok.com/@shadowapexmedia" target="_blank" rel="noopener noreferrer" aria-label="Follow Shadow Apex Media on TikTok (opens in a new tab)">TikTok ↗</a>
+    </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-top"><span>SHADOW APEX MEDIA</span><span>JHB · ZA</span></div>
+      <div class="hero-art-bottom"><span>CREATIVE / DIGITAL</span><strong>BUILT TO<br>MOVE YOU<span>.</span></strong></div>
+    </div>
     </div>
     <div class="hero-stats">
       <div class="stat"><b>24h</b><span>Website Turnaround</span></div>
@@ -1049,7 +1130,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:var(--ink
       </details>
       <details>
         <summary>Do you only work in Johannesburg?</summary>
-        <p>We're based in Joburg, but everything is handled remotely — calls, WhatsApp, files and delivery — so we work with businesses anywhere in South Africa.</p>
+        <p>We're based in Joburg and can visit local customers in person. We also work remotely with businesses across South Africa.</p>
       </details>
     </div>
   </div>
